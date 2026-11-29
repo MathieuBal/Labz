@@ -3,6 +3,13 @@ import {releases as previousReleases} from './release-history.js';
 
 export const releases = [
   {
+    version: "0.18.21",
+    date: "2026-11-29",
+    title: "Seconds to Steal rejoint Labz",
+    description: "Découvre l’alpha du cambriolage coopératif dans un manoir magique, en solo ou en ligne.",
+    items: ["Accès direct à la version jouable et guide d’entraînement.", "Fourmiz : guide des deux nids voisins et détours appris.", "Le Rucher : installation progressive et construction des rayons."]
+  },
+  {
     version: "0.18.20",
     date: "2026-11-22",
     title: "Le Rucher rejoint Labz",
