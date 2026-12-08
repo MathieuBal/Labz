@@ -138,14 +138,14 @@ export const projects = [
     detail: 'Une galerie sensorielle Canvas/WebGL pensée pour souris, stylet et tactile, avec un socle commun de scènes et de réglages.',
     hint: 'Projet public et réellement testable. Les validations navigateur existent mais ne bloquent pas encore chaque déploiement.',
   }),
-  project('laref', 'laref', 'jeux', 'Retrouve 78 références de films, séries et jeux vidéo dans cinq décors à fouiller.', {
+  project('laref', 'laref', 'jeux', 'Fouille des décors réalistes à la recherche de références aux films, séries et jeux vidéo.', {
     cover: 'assets/laref.webp', coverLabel: 'Détail du diner rétro de laref',
     mode: 'Jeu d’observation', action: 'Jouer', launchLabel: 'Jouer',
     live: 'https://mathieubal.github.io/Lar-f/', repo: 'https://github.com/MathieuBal/Lar-f',
     firstTry: 'Repère ton premier clin d’œil',
-    steps: ['Choisis l’un des cinq tableaux.', 'Zoome et touche un objet qui te rappelle une œuvre.', 'Entre le titre en français ou en anglais. Tu peux demander un indice si tu bloques.'],
+    steps: ['Choisis le tableau qui t’intrigue le plus.', 'Zoome et touche un objet qui te rappelle une œuvre.', 'Entre le titre en français ou en anglais. Tu peux demander un indice si tu bloques.'],
     saveNote: 'Les références trouvées restent enregistrées dans ce navigateur.',
-    detail: 'Du garage au musée, chaque tableau est une seule image à explorer. Tu peux passer d’un décor à l’autre sans perdre ta progression.',
+    detail: 'Chaque tableau est une seule image à explorer, du garage aux décors les plus inattendus. Tu peux passer d’un décor à l’autre sans perdre ta progression.',
   }),
   project('million-de-pixels', 'Million de pixels', 'jeux', 'Transforme une image en un plateau de 1 048 576 cellules à détruire.', {
     art: 'pixels', mode: 'Public · jeu jouable', live: 'https://mathieubal.github.io/million-de-pixels/', repo: 'https://github.com/MathieuBal/million-de-pixels', action: 'Jouer',

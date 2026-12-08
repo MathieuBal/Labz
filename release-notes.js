@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.23",
+    "date": "2026-12-08",
+    "title": "laref agrandit sa collection",
+    "description": "La fiche présente le jeu sans figer le nombre de tableaux.",
+    "items": [
+      "Explore les décors à ton rythme depuis la carte laref."
+    ]
+  },
+  {
     "version": "0.18.22",
     "date": "2026-12-08",
     "title": "laref rejoint Labz",
