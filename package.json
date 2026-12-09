@@ -1,6 +1,6 @@
 {
   "name": "mathieu-labs",
-  "version": "0.18.23",
+  "version": "0.18.24",
   "private": true,
   "type": "module",
   "description": "Les jeux, expériences et outils de Mathieu, réunis dans un labo personnel.",

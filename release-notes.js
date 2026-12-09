@@ -1,6 +1,16 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.24",
+    "date": "2026-12-09",
+    "title": "Paradox rejoint Labz",
+    "description": "Retrouve Murdoku sous son nouveau nom, dans un jeu de déduction spatiale.",
+    "items": [
+      "Accès direct au jeu Paradox et guide pour résoudre la première anomalie.",
+      "Retrouve la fiche en recherchant Paradox ou Murdoku."
+    ]
+  },
+  {
     "version": "0.18.23",
     "date": "2026-12-08",
     "title": "laref agrandit sa collection",

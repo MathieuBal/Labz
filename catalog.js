@@ -164,6 +164,17 @@ export const projects = [
     detail: 'Un cambriolage coopératif de 1 à 4 voleurs dans des manoirs générés, avec rendu 3D cel-shading, cartes directionnelles et spéciales, passages secrets et sablier partagé. La version jouable actuelle est la v0.16. En ligne, chaque joueur possède sa main et tous peuvent contrôler les voleurs.',
     hint: 'Ce n’est pas encore la version 1.0. Le jeu reste indépendant de Labz, qui présente et ouvre son alpha.',
   }),
+  project('paradox', 'Paradox', 'jeux', 'Place les sondes et localise une anomalie par déduction spatiale dans Paradox, anciennement Murdoku.', {
+    art: 'orbit', mode: 'Jeu de déduction · jouable', action: 'Jouer', launchLabel: 'Jouer',
+    live: 'https://mathieubal.github.io/Paradox/', repo: 'https://github.com/MathieuBal/Paradox',
+    firstTry: 'Résous ta première anomalie en initiation',
+    steps: ['Choisis la mission Initiation.', 'Lis les rapports et place les sondes en respectant les contraintes de ligne, de colonne et de position.', 'Recoupe les signaux pour localiser l’anomalie. Utilise les hypothèses, les exclusions ou un indice si nécessaire.'],
+    controls: 'Sélectionne une entité puis touche ou clique sur une case libre. Les notes permettent de conserver tes hypothèses et exclusions.',
+    saveNote: 'La dernière partie, la campagne et le carnet de progression sont conservés localement dans le navigateur.',
+    comfort: 'Commence par l’initiation avant les missions procédurales. La difficulté estimée par le moteur reste à calibrer avec les joueurs.',
+    detail: 'Un jeu de logique sur grilles de 4 à 6 cases de côté, avec rapports géographiques et relationnels, faisceaux de détection, campagne, missions procédurales et défi quotidien.',
+    hint: 'Jeu web indépendant de Labz, sans compte ni service externe. Les missions sont générées et vérifiées par le moteur de déduction.',
+  }),
   project('ruche', 'Le Rucher', 'jeux', 'Observe une petite colonie s’installer, construire ses rayons et se développer au fil des saisons.', {
     cover: 'assets/ruche.webp', coverLabel: 'La ruche au milieu du jardin',
     mode: 'Simulation de colonie', action: 'Observer', launchLabel: 'Observer',
