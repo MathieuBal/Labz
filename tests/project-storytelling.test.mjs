@@ -75,3 +75,13 @@ test('les formats suite, étude de cas et recherche peuvent aussi porter origine
   assert.match(source, /function caseStudy\(profile\)/);
   assert.match(source, /function research\(profile\)/);
 });
+
+test('Seconds to Steal raconte son inspiration et le passage au jeu en ligne', async () => {
+  const source = await read('project-pages.js');
+  const story = source.split("  'seconds-to-steal': {")[1]?.split('  sensoria: {')[0];
+  assert.ok(story);
+  assert.match(story, /J’ai acheté Magic Maze/);
+  assert.match(story, /Réunir plusieurs personnes autour d’une table/);
+  assert.match(story, /lancer une partie en ligne avec des amis/);
+  assert.match(story, /projet indépendant inspiré de Magic Maze/);
+});

@@ -1,6 +1,16 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.25",
+    "date": "2026-12-14",
+    "title": "D’où vient Seconds to Steal ?",
+    "description": "Mathieu raconte sa découverte de Magic Maze et son envie de retrouver cette coopération en ligne.",
+    "items": [
+      "La fiche présente le déclic, le contrôle partagé des voleurs et le déroulé du casse.",
+      "Le guide présente les actions au toucher et par glisser-déposer."
+    ]
+  },
+  {
     "version": "0.18.24",
     "date": "2026-12-09",
     "title": "Paradox rejoint Labz",

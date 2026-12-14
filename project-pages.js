@@ -4,6 +4,34 @@ const main = document.querySelector('#main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[char]));
 
 const profiles = {
+  'seconds-to-steal': {
+    type: 'product',
+    kicker: 'JEU WEB · COOPÉRATION SILENCIEUSE',
+    headline: 'Un casse à plusieurs, sans se parler.',
+    narrative: 'Dans Seconds to Steal, tout le monde peut déplacer les mêmes voleurs, mais chacun joue avec ses propres cartes. Il faut prendre les artefacts et trouver la sortie avant que le sablier se vide.',
+    origin: {
+      label: 'POURQUOI JE L’AI CRÉÉ',
+      title: 'Tout est parti d’une boîte de Magic Maze.',
+      paragraphs: [
+        'J’ai acheté Magic Maze et c’est en y jouant que j’ai découvert cette idée : on joue tous avec les mêmes personnages et il faut arriver à se coordonner sans se parler. C’est cette mécanique que j’avais envie de retrouver.',
+        'Réunir plusieurs personnes autour d’une table, ce n’est pas toujours simple. Je me suis dit que ce serait cool de pouvoir lancer une partie en ligne avec des amis, même à distance. C’est comme ça que j’ai commencé Seconds to Steal.'
+      ],
+    },
+    features: [
+      ['Les voleurs sont à tout le monde', 'Tu choisis qui déplacer en fonction des cartes que tu as en main. Ton partenaire peut reprendre le même voleur au coup suivant.'],
+      ['Un signal plutôt qu’une conversation', 'Tu peux appeler ton partenaire sur un déplacement. À lui de lire la situation et de trouver la carte qui peut aider.'],
+      ['Un manoir à explorer', 'Les salles se révèlent au fil du casse. Entre les passages secrets, les coffres et les artefacts, il faut garder un œil sur le sablier.'],
+    ],
+    flowLabel: 'COMMENT SE PASSE UNE PARTIE',
+    flowTitle: 'Entrer, récupérer le butin et ressortir ensemble.',
+    flow: [
+      ['Préparer le casse', 'Entraîne-toi en solo ou crée un salon et partage le code avec ton partenaire.'],
+      ['Jouer sans se parler', 'Sélectionne un voleur, puis utilise une carte pour le déplacer ou interagir avec ce qui l’entoure.'],
+      ['Rejoindre la sortie', 'Une fois les artefacts récupérés, amène les voleurs jusqu’à la sortie avant la fin du temps.'],
+    ],
+    tech: [['Rendu', 'Plateau en 3D cel shading'], ['En ligne', 'Salon par code et état de partie partagé']],
+    status: 'Alpha jouable dans le navigateur, en solo ou en coopération en ligne. Seconds to Steal est un projet indépendant inspiré de Magic Maze.',
+  },
   sensoria: {
     type: 'product',
     kicker: 'LABORATOIRE WEB · 22 EXPÉRIENCES',
