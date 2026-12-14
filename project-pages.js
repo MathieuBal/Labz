@@ -4,6 +4,34 @@ const main = document.querySelector('#main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[char]));
 
 const profiles = {
+  ruche: {
+    type: 'product',
+    kicker: 'SIMULATION WEB · UNE COLONIE AU FIL DES SAISONS',
+    headline: 'Regarde les abeilles voler, puis entre dans la ruche.',
+    narrative: 'Le Rucher te laisse observer la même colonie de deux endroits : dans le jardin, où les butineuses vont et viennent, et à l’intérieur de la ruche, où les ouvrières construisent les rayons et élèvent le couvain.',
+    origin: {
+      label: 'POURQUOI JE L’AI CRÉÉ',
+      title: 'Après les fourmis, j’ai eu envie d’essayer avec des abeilles.',
+      paragraphs: [
+        'En faisant Fourmiz, j’ai vu qu’on pouvait déjà faire une simulation assez poussée dans un navigateur. Ça m’a donné envie de reprendre cette idée d’une colonie qu’on laisse évoluer et qu’on peut regarder vivre.',
+        'Je me suis dit que ça pourrait être sympa d’essayer le même principe avec une ruche d’abeilles. C’est aussi simple que ça. C’est de là qu’est venu Le Rucher.'
+      ],
+    },
+    features: [
+      ['Le jardin et la ruche', 'Les deux vues suivent la même colonie. Tu peux passer des allers-retours des butineuses aux alvéoles sans relancer la simulation.'],
+      ['Une colonie qui évolue', 'Les ouvrières agrandissent les rayons, élèvent le couvain et constituent des réserves.'],
+      ['Les saisons changent ce qu’il y a à observer', 'Accélère le temps pour voir évoluer les floraisons, les sorties et les réserves.'],
+    ],
+    flowLabel: 'COMMENT OBSERVER',
+    flowTitle: 'Suis les abeilles depuis les fleurs jusqu’aux alvéoles.',
+    flow: [
+      ['Regarde le jardin', 'Observe les allers-retours des butineuses autour des fleurs et de la ruche.'],
+      ['Touche la ruche', 'Passe à la vue en coupe pour suivre les rayons, le couvain et les réserves.'],
+      ['Compare les saisons', 'Avance le temps ou fais une pause pour regarder de plus près.'],
+    ],
+    tech: [['Rendu', 'Jardin et coupe interactive dans le navigateur'], ['Modèle', 'Colonies, générations et saisons, avec des sources consultables dans la simulation']],
+    status: 'Simulation jouable dans le navigateur. Les saisons correspondent à un jardin tempéré fictif.',
+  },
   fourmiz: {
     type: 'product',
     kicker: 'SIMULATION WEB · COLONIES AUTONOMES',

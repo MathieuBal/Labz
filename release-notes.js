@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.30",
+    "date": "2026-12-14",
+    "title": "D’où vient Le Rucher ?",
+    "description": "La fiche raconte comment Fourmiz a donné envie de simuler une ruche dans le navigateur.",
+    "items": [
+      "Le récit de création rejoint le guide d’observation du jardin et de la ruche."
+    ]
+  },
+  {
     "version": "0.18.29",
     "date": "2026-12-14",
     "title": "Fourmiz : du PC au navigateur",

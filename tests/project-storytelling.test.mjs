@@ -113,3 +113,12 @@ test('Fourmiz présente l’envie de construire des simulations à observer', as
   assert.match(story, /La fourmilière est venue assez naturellement/);
   assert.match(story, /Les colonies tournent seules/);
 });
+
+test('Le Rucher raconte le lien entre Fourmiz et la simulation d’abeilles', async () => {
+  const source = await read('project-pages.js');
+  const story = source.split('  ruche: {')[1]?.split('  fourmiz: {')[0];
+  assert.ok(story);
+  assert.match(story, /En faisant Fourmiz/);
+  assert.match(story, /simulation assez poussée dans un navigateur/);
+  assert.match(story, /essayer le même principe avec une ruche d’abeilles/);
+});
