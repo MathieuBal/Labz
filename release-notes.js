@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.31",
+    "date": "2026-12-14",
+    "title": "Seconds to Steal passe à la v0.24",
+    "description": "La fiche ouvre désormais la version du manoir aux graphismes retravaillés.",
+    "items": [
+      "Le bouton Jouer à l’alpha et le lien Ouvrir mènent tous les deux à la même version."
+    ]
+  },
+  {
     "version": "0.18.30",
     "date": "2026-12-14",
     "title": "D’où vient Le Rucher ?",

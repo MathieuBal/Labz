@@ -155,7 +155,7 @@ export const projects = [
   project('seconds-to-steal', 'Seconds to Steal', 'jeux', 'Explore un manoir magique, dérobe les artefacts et évacue tes voleurs avant que le sablier ne se vide.', {
     cover: 'assets/seconds-to-steal.svg', coverLabel: 'Illustration originale du concept, pas une capture du jeu',
     mode: 'Alpha jouable · solo et coopération', action: 'Jouer à l’alpha', launchLabel: 'Jouer à l’alpha',
-    live: 'https://mathieubal.github.io/seconds-to-steal/', repo: 'https://github.com/MathieuBal/seconds-to-steal',
+    live: 'https://mathieubal.github.io/seconds-to-steal/duo-procedural/', repo: 'https://github.com/MathieuBal/seconds-to-steal',
     firstTry: 'Commence par l’entraînement sans chrono',
     steps: ['Choisis Entraînement guidé dans le menu solo.', 'Sélectionne un voleur et touche une carte pour voir les actions possibles, ou glisse-la sur le plateau.', 'Récupère un artefact et trouve la sortie. Pour jouer à deux, crée ensuite un salon et partage son code.'],
     controls: 'Au doigt ou à la souris, touche une carte pour choisir son action ou glisse-la sur le plateau.',

@@ -177,3 +177,12 @@ test('donner un avis par-dessus la démo puis reprendre au même endroit', async
   await viewer.getByRole('button',{name:'Mon avis'}).click();
   await expect(feedback).toBeVisible();
 });
+
+test('Seconds to Steal ouvre le manoir actuel dans Labz et dans un nouvel onglet',async({page})=>{
+  const gameUrl='https://mathieubal.github.io/seconds-to-steal/duo-procedural/';
+  await page.route('https://mathieubal.github.io/seconds-to-steal/**',route=>route.fulfill({contentType:'text/html',body:'<main>Manoir</main>'}));
+  await page.goto('/projets/seconds-to-steal/');
+  await page.locator('[data-launch="seconds-to-steal"]').first().click();
+  await expect(page.locator('#demo-screen iframe')).toHaveAttribute('src',gameUrl);
+  await expect(page.locator('#demo-external')).toHaveAttribute('href',gameUrl);
+});
