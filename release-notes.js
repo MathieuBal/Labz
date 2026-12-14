@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.28",
+    "date": "2026-12-14",
+    "title": "D’où vient Fourmiz ?",
+    "description": "La fiche raconte l’envie de simuler des petits mondes qu’on peut regarder vivre.",
+    "items": [
+      "Une introduction à l’observation des deux colonies rejoint le guide de Fourmiz."
+    ]
+  },
+  {
     "version": "0.18.27",
     "date": "2026-12-14",
     "title": "D’où vient Paradox ?",

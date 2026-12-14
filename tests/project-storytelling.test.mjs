@@ -104,3 +104,12 @@ test('Paradox raconte le défi de déduction et reste présenté comme un jeu en
   assert.match(story, /le défi qui m’a donné envie de faire Paradox/);
   assert.match(story, /Version jouable en développement/);
 });
+
+test('Fourmiz présente l’envie de construire des simulations à observer', async () => {
+  const source = await read('project-pages.js');
+  const story = source.split('  fourmiz: {')[1]?.split('  paradox: {')[0];
+  assert.ok(story);
+  assert.match(story, /J’ai toujours eu envie de simuler des petits mondes/);
+  assert.match(story, /La fourmilière est venue assez naturellement/);
+  assert.match(story, /Les colonies tournent seules/);
+});

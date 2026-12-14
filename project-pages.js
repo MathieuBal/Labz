@@ -4,6 +4,34 @@ const main = document.querySelector('#main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[char]));
 
 const profiles = {
+  fourmiz: {
+    type: 'product',
+    kicker: 'SIMULATION WEB · COLONIES AUTONOMES',
+    headline: 'Dépose quelques graines. Regarde ce que la colonie en fait.',
+    narrative: 'Dans Fourmiz, deux colonies explorent le même terrain. Tu peux suivre une ouvrière, observer les pistes qu’elle laisse et voir où ses voisines vont chercher des graines.',
+    origin: {
+      label: 'POURQUOI JE L’AI CRÉÉ',
+      title: 'J’aime les simulations qu’on peut regarder vivre.',
+      paragraphs: [
+        'J’ai toujours eu envie de simuler des petits mondes qu’on peut observer. Ça peut être une civilisation ou des petites créatures qui évoluent avec leurs propres règles. Ce qui me plaît, c’est de les laisser agir et de regarder ce qui se passe.',
+        'La fourmilière est venue assez naturellement. Une ouvrière trouve une graine, rentre au nid et laisse une piste. Les autres peuvent la suivre et, petit à petit, une partie du terrain s’anime toute seule. C’est ce que je voulais retrouver dans Fourmiz.'
+      ],
+    },
+    features: [
+      ['Une piste qui en entraîne d’autres', 'Les ouvrières laissent des traces sur le chemin du retour. D’autres peuvent emprunter le même trajet.'],
+      ['Deux nids sur le même terrain', 'Les colonies ocre et bleue se croisent près des graines. Une ouvrière peut reculer, attendre ses voisines ou apprendre un détour.'],
+      ['Du terrain jusqu’au nid', 'Les graines rapportées alimentent les réserves. Pendant ce temps, les nourrices s’occupent des larves.'],
+    ],
+    flowLabel: 'COMMENT OBSERVER',
+    flowTitle: 'Suis une ouvrière, puis élargis le regard.',
+    flow: [
+      ['Ouvre Deux nids voisins', 'Regarde où les premières pistes apparaissent.'],
+      ['Suis une ouvrière', 'Choisis-en une près d’un tas de graines et observe où elle va.'],
+      ['Modifie un détail', 'Dépose quelques graines ailleurs et regarde si une nouvelle piste prend forme.'],
+    ],
+    tech: [['Rendu', 'Simulation tactile en HTML et Canvas'], ['Observation', 'Zoom, pause et accélération']],
+    status: 'Simulation jouable dans le navigateur. Les colonies tournent seules ; tu peux les observer sans jouer contre elles.',
+  },
   paradox: {
     type: 'product',
     kicker: 'JEU WEB · DÉDUCTION · EN DÉVELOPPEMENT',
