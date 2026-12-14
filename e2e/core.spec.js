@@ -29,8 +29,8 @@ async function mockSupabase(page,resolver) {
 
 test('l’accueil ouvre une fiche riche réellement chargée dans le navigateur',async({page})=>{
   await page.goto('/');
-  await expect(page.getByRole('heading',{level:1,name:/La curiosité/})).toBeVisible();
-  await page.getByRole('link',{name:/Explorer Sensoria/}).click();
+  await expect(page.getByRole('heading',{level:1,name:/Une minute avec/})).toBeVisible();
+  await page.getByRole('link',{name:/Découvrir Sensoria/}).click();
   await expect(page).toHaveURL(/#\/projet\/sensoria$/);
   await expect(page.getByRole('heading',{level:1,name:'Sensoria'})).toBeVisible();
   await expect(page.getByText('Jusqu’où peut-on pousser un navigateur ?',{exact:true})).toBeVisible();
@@ -105,7 +105,7 @@ test.describe('navigation mobile',()=>{
     await expect(nav).toBeVisible();
     await nav.getByRole('link',{name:'Catalogue'}).click();
     await expect(page).toHaveURL(/#\/catalogue$/);
-    await expect(page.getByRole('heading',{level:1,name:'Trouve ton prochain détour.'})).toBeVisible();
+    await expect(page.getByRole('heading',{level:1,name:'Les projets du labo.'})).toBeVisible();
     await nav.getByRole('link',{name:'Nouveautés'}).click();
     await expect(page).toHaveURL(/#\/nouveautes$/);
     await expect(nav.locator('[data-nav="nouveautes"]')).toHaveAttribute('aria-current','page');
@@ -185,4 +185,57 @@ test('Seconds to Steal ouvre le manoir actuel dans Labz et dans un nouvel onglet
   await page.locator('[data-launch="seconds-to-steal"]').first().click();
   await expect(page.locator('#demo-screen iframe')).toHaveAttribute('src',gameUrl);
   await expect(page.locator('#demo-external')).toHaveAttribute('href',gameUrl);
+});
+
+test('un clic après le documentaire envoie un avis privé et respecte le délai de rappel',async({page})=>{
+  const sent=[];
+  await mockSupabase(page,async(request,url)=>{
+    if(url.pathname==='/functions/v1/labz-feedback'&&request.method()==='POST'){
+      sent.push(request.postDataJSON());return {body:{accepted:true}};
+    }
+    return null;
+  });
+  await page.route('https://mathieubal.github.io/Fourmiz/**',r=>r.fulfill({contentType:'text/html',body:'<p>Fourmiz</p>'}));
+  await page.goto('/');
+  const launch=page.locator('[data-launch="fourmiz"]').first();
+  const exit=async()=>{
+    await launch.click();
+    await expect(page.frameLocator('#demo-screen iframe').locator('p')).toBeVisible();
+    await page.locator('#demo-close').click();
+  };
+  await exit();
+  const box=page.locator('#return-card');
+  await expect(box).toBeVisible();expect(sent).toHaveLength(0);
+  await box.getByRole('button',{name:'En partie'}).click();
+  await expect(box).toContainText('reçue en privé');
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatchObject({project:'fourmiz',kind:'opinion',nickname:'',message:expect.stringMatching(/colonie.*En partie/)});
+  await exit();await expect(box).toBeHidden();
+});
+
+test('une question ciblée garde le commentaire et son brouillon sur mobile',async({page})=>{
+  await page.setViewportSize({width:320,height:660});
+  await page.goto('/');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('.field-test [data-opinion]').click();
+  await expect(page.locator('#feedback-summary')).toBeHidden();
+  await page.locator('#feedback-message').fill('Observer les ouvrières de près.');
+  await page.locator('#feedback .close').click();
+  await page.locator('.field-test [data-opinion]').click();
+  await expect(page.locator('#feedback-message')).toHaveValue('Observer les ouvrières de près.');
+  await page.getByText('Un problème',{exact:true}).click();
+  await expect(page.locator('#feedback-summary')).toBeVisible();
+  await expect(page.locator('#feedback-summary')).toHaveValue('');
+});
+
+test('une partie chronométrée attend la sortie pour demander un avis',async({page})=>{
+  await page.route('https://mathieubal.github.io/seconds-to-steal/**',r=>r.fulfill({contentType:'text/html',body:'<p>Manoir</p>'}));
+  await page.goto('/#/projet/seconds-to-steal');
+  await page.clock.install();
+  await page.locator('[data-launch="seconds-to-steal"]').first().click();
+  await expect(page.frameLocator('#demo-screen iframe').locator('p')).toBeVisible();
+  await page.clock.fastForward(80000);
+  await expect(page.locator('#demo-invite')).toBeHidden();
+  await page.locator('#demo-close').click();
+  await expect(page.locator('#return-question')).toContainText('artefact');
 });

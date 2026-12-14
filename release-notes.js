@@ -1,6 +1,17 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.32",
+    "date": "2026-12-14",
+    "title": "Une minute avec les fourmis",
+    "description": "Essaie le documentaire de Fourmiz et donne ton avis en quittant la démo.",
+    "items": [
+      "Une question par projet et un commentaire facultatif.",
+      "La navigation mobile et les galeries de jeux utilisent de nouveaux pictogrammes et des captures en jeu.",
+      "Retrouve les changements inspirés par les retours sur la page d’accueil."
+    ]
+  },
+  {
     "version": "0.18.31",
     "date": "2026-12-14",
     "title": "Seconds to Steal passe à la v0.24",

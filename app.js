@@ -9,6 +9,7 @@ import { COLLECTION_KEY, readCollection, writeCollection, rememberLaunch, parseR
   catalogueHref, feedbackKinds, validateFeedback } from './model.js';
 
 document.querySelector('[data-site-version]').textContent = `v${currentRelease.version}`;
+document.querySelector('[data-build]').textContent='v'+currentRelease.version;
 const main = document.querySelector('#main');
 let disposeAdmin = null;
 const dialog = document.querySelector('#feedback');
@@ -39,10 +40,10 @@ function art(p, hero=false) {
   return `<div class="art art-${p.art}${p.cover ? ' source-art' : ''}${hero ? ' hero-art' : ''}" aria-hidden="true"><img src="${esc(p.cover || `assets/${p.art}.svg`)}" alt="" ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} width="960" height="540"></div>`;
 }
 function favoriteButton(p, full=false) {
-  return `<button class="${full ? 'button secondary full' : 'favorite-button'}" data-favorite="${p.id}" aria-pressed="${favorite(p.id)}" aria-label="${favorite(p.id) ? 'Retirer' : 'Ajouter'} ${esc(p.name)} ${favorite(p.id) ? 'des' : 'aux'} favoris"><span aria-hidden="true">${favorite(p.id) ? '♥' : '♡'}</span>${full ? (favorite(p.id) ? 'Dans mes favoris' : 'Garder en favori') : ''}</button>`;
+  return `<button class="${full ? 'button secondary full' : 'favorite-button'}" data-favorite="${p.id}" aria-pressed="${favorite(p.id)}" aria-label="${favorite(p.id) ? 'Retirer' : 'Ajouter'} ${esc(p.name)} ${favorite(p.id) ? 'des' : 'aux'} favoris"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 12.7C-2 6.4 6 0 12 6.5 18 0 26 6.4 20.2 12.7Z"/></svg>${full ? (favorite(p.id) ? 'Dans mes favoris' : 'Garder en favori') : ''}</button>`;
 }
 function card(p) {
-  return `<article class="project-card"><div class="cover-wrap"><a class="card-cover" href="#/projet/${p.id}" aria-label="Découvrir ${esc(p.name)}">${art(p)}<span class="cover-label">${p.live ? 'À ESSAYER' : 'PRÉSENTATION'}</span></a>${favoriteButton(p)}</div><div class="card-body"><span class="eyebrow">${categories[p.category]} <span class="separator">/</span> ${esc(p.mode)}</span><h3><a href="#/projet/${p.id}">${esc(p.name)}</a></h3><p>${esc(p.invitation || p.description)}</p>${p.live ? external(p.live, esc(p.action), 'primary card-launch', p.id) : ''}<a class="card-link" href="#/projet/${p.id}">Découvrir le projet <span>↗</span></a></div></article>`;
+  return `<article class="project-card"><div class="cover-wrap"><a class="card-cover" href="#/projet/${p.id}" aria-label="Découvrir ${esc(p.name)}">${art(p)}<span class="cover-label ${p.live ? 'playable' : ''}">${p.live ? 'À ESSAYER' : 'PRÉSENTATION'}</span></a>${favoriteButton(p)}</div><div class="card-body"><span class="eyebrow">${categories[p.category]} <span class="separator">/</span> ${esc(p.mode)}</span><h3><a href="#/projet/${p.id}">${esc(p.name)}</a></h3><p>${esc(p.invitation || p.description)}</p>${p.live ? external(p.live, esc(p.action), 'primary card-launch', p.id) : ''}<a class="card-link" href="#/projet/${p.id}">Découvrir le projet <span>↗</span></a></div></article>`;
 }
 function heading(kicker, title, link='') {
   return `<div class="section-heading"><div><span class="eyebrow">${kicker}</span><h2>${title}</h2></div>${link}</div>`;
@@ -50,14 +51,29 @@ function heading(kicker, title, link='') {
 function recentSection() {
   const recent = collection.recent.map(id => projects.find(p => p.id === id)).filter(p => p?.live);
   if (!recent.length) return '';
-  return `<section class="recent-section">${heading('TU ÉTAIS PASSÉ PAR LÀ', 'Un autre tour ?')}<div class="recent-list">${recent.map(p => `<article class="recent-card">${art(p)}<div><a href="#/projet/${p.id}">${esc(p.name)}</a><small>Récemment ouvert</small></div>${external(p.live, 'Relancer', 'secondary', p.id)}</article>`).join('')}</div></section>`;
+  return `<section class="recent-section">${heading('TU ÉTAIS PASSÉ PAR LÀ', 'Un autre tour ?')}<div class="recent-list">${recent.map(p => `<article class="recent-card">${art(p)}<div><a href="#/projet/${p.id}">${esc(p.name)}</a><button class="text-link recent-review" data-feedback="${p.id}" data-opinion>Mon avis</button></div>${external(p.live, 'Relancer', 'secondary', p.id)}</article>`).join('')}</div></section>`;
 }
 function home() {
-  return `<section class="hero">${art(projects[0], true)}<div class="hero-content"><span class="eyebrow"><span class="dot"></span> LE LABO DE MATHIEU</span><h1>La curiosité<br>a un terrain de jeu.</h1><p>Des jeux, des expériences et des outils.<br>Entre, essaie un truc. Fais comme chez toi.</p><div class="hero-actions"><a class="button primary" href="#/projet/sensoria">Explorer Sensoria <span>↗</span></a><button class="text-link random-button" data-random>Surprends-moi ↗</button></div></div><span class="art-caption">SENSORIA · ILLUSTRATION PROVISOIRE</span></section>
-    ${recentSection()}
-    <section>${heading('COMMENCE PAR ICI', 'À toi de jouer.', '<a class="text-link" href="#/catalogue?playable=1">À essayer maintenant →</a>')}<div class="project-grid featured">${[projects[1], projects[2], projects[0]].map(card).join('')}</div><p class="rail-hint">Fais défiler pour explorer →</p></section>
+  const spotlight=projects.find(p=>p.id==='fourmiz');
+  return `<section class="hero field-test">
+    ${art(spotlight,true)}
+    <div class="hero-content">
+      <span class="eyebrow"><span class="dot"></span> TEST DU MOMENT · FOURMIZ</span>
+      <h1>Une minute avec<br>les fourmis.</h1>
+      <p>Active le mode <b>Documentaire</b> et suis une ouvrière. ${questions.fourmiz}</p>
+      <div class="hero-actions">${external(spotlight.live,'Tester Fourmiz','primary',spotlight.id)}
+        <button class="text-link" data-feedback="fourmiz" data-opinion>Donner mon avis</button>
+      </div>
+    </div>
+  </section>
+  <div class="open-lab"><span>Ton avis arrive en privé, sans compte.</span><button class="text-link random-button" data-random>Surprends-moi ↗</button></div>
+  ${recentSection()}
+  <section>${heading('À ESSAYER', 'À toi de jouer.', '<a class="text-link" href="#/catalogue?playable=1">Tous les essais →</a>')}<div class="project-grid featured">${['seconds-to-steal','laref','sensoria'].map(id=>card(projects.find(p=>p.id===id))).join('')}</div><p class="rail-hint">Fais défiler pour explorer →</p></section>
+  <section class="changes"><span class="eyebrow">GRÂCE À VOS RETOURS</span><h2>Ce qui a changé.</h2>
+    <a href="#/projet/seconds-to-steal"><strong>Seconds to Steal</strong><span>Un ancien lien ouvrait la v0.21. Les deux accès mènent maintenant au même manoir.</span><b>↗</b></a>
+    <a href="#/projet/seconds-to-steal"><strong>Les règles en images</strong><span>Le tutoriel montrait l’ancien décor. Tu peux désormais regarder les gestes avant de jouer.</span><b>↗</b></a>
+  </section>
     <section>${heading('DANS L’ATELIER', 'Les idées prennent forme.', '<a class="text-link" href="#/catalogue">Toute la sélection →</a>')}<div class="project-grid">${['diagnostic','constella','pipboy'].map(id => projects.find(p => p.id === id)).map(card).join('')}</div></section>
-    <section class="participate"><span class="participate-symbol" aria-hidden="true">✳</span><div><span class="eyebrow">ÇA SE CONSTRUIT ENSEMBLE</span><h2>Ton regard change la suite.</h2><p>Une idée, un bug ou un ressenti ? Dépose ton avis directement depuis la fiche du projet.</p></div><a class="button secondary" href="#/catalogue">Choisir un projet →</a></section>
     <section>${heading('CARNET DU LABO', 'Le travail continue.', '<a class="text-link" href="#/nouveautes">Les nouveautés →</a>')}${updateCard(updates[0])}</section>`;
 }
 function catalogueOptions() {
@@ -73,7 +89,7 @@ function catalogue(options) {
   if (options.favorites) list = list.filter(p => favorite(p.id));
   if (options.sort === 'name') list = [...list].sort((a,b) => a.name.localeCompare(b.name, 'fr'));
   const emptyFavorites = options.favorites && !collection.favorites.length;
-  return `<div class="page-intro"><span class="eyebrow">${options.favorites ? 'TES ENVIES DE DÉCOUVERTE' : 'LA COLLECTION'}</span><h1>${options.favorites ? 'Garde une place pour la suite.' : 'Trouve ton prochain détour.'}</h1><p>${options.favorites ? 'Ta sélection reste sur cet appareil, sans créer de compte.' : `${projects.length} créations choisies pour leur expérience ou leur utilité. Les projets sans accès direct sont présentés séparément.`}</p></div>
+  return `<div class="page-intro"><span class="eyebrow">${options.favorites ? 'TES ENVIES DE DÉCOUVERTE' : 'LA COLLECTION'}</span><h1>${options.favorites ? 'Garde une place pour la suite.' : 'Les projets du labo.'}</h1><p>${options.favorites ? 'Ta sélection reste sur cet appareil, sans créer de compte.' : `${projects.length} créations choisies pour leur expérience ou leur utilité. Les projets sans accès direct sont présentés séparément.`}</p></div>
     ${chips(options)}
     <div class="catalogue-toolbar"><div class="quick-filters"><button class="filter-toggle ${options.playable ? 'active' : ''}" data-toggle="playable" aria-pressed="${options.playable}"><span aria-hidden="true">▷</span> À essayer maintenant</button><button class="filter-toggle ${options.favorites ? 'active' : ''}" data-toggle="favorites" aria-pressed="${options.favorites}"><span aria-hidden="true">♡</span> Mes favoris</button></div><label class="sort-label">Trier <select id="catalogue-sort"><option value="selection" ${options.sort === 'selection' ? 'selected' : ''}>Sélection du labo</option><option value="name" ${options.sort === 'name' ? 'selected' : ''}>Nom A–Z</option></select></label></div>
     <p class="results-count" role="status">${list.length} projet${list.length > 1 ? 's' : ''}${options.query ? ` pour « ${esc(options.query)} »` : ''}</p>
@@ -99,7 +115,8 @@ function detail(project) {
     <h1>${esc(project.name)}</h1><div class="detail-actions">
     ${project.live ? external(project.live, esc(project.launchLabel || 'Lancer'), 'primary', project.id) : '<span class="availability">Pas encore de démo publique</span>'}
     <button class="button secondary" data-feedback="${project.id}">${project.live ? 'Déposer un avis' : 'Donner un avis sur le concept'}</button></div>
-    <p class="project-intro">${esc(project.invitation || project.description)}</p></div>
+    <p class="project-intro">${esc(project.invitation || project.description)}</p>
+    ${project.live && questions[project.id] ? `<button class="project-question" data-feedback="${project.id}" data-opinion><span>Ton regard m’intéresse</span>${esc(questions[project.id])}<b aria-hidden="true">↗</b></button>` : ''}</div>
     <div class="project-visual">${art(project)}<small>${esc(project.coverLabel || 'Illustration provisoire')}</small></div></section>
     <div class="project-quick-tools">${favoriteButton(project, true)}<button class="text-link" data-share="${project.id}">Partager ↗</button></div>
     <section class="project-summary"><p>${esc(project.takeaway || project.detail || project.description)}</p>
@@ -109,6 +126,7 @@ function detail(project) {
     <section>${heading('POURSUIVRE LA DÉCOUVERTE', 'À découvrir aussi.')}<div class="project-grid">${related.map(card).join('')}</div></section>`;
 }
 function render({focus=true, scroll=true}={}) {
+  returnCard.hidden=true;
   disposeAdmin?.(); disposeAdmin = null;
   activityController?.abort();
   activityController = null;
@@ -218,6 +236,13 @@ function saveDraft(explicit=false) {
 }
 function updateFeedbackHint() {
   const kind = form.elements.kind.value;
+  const question=questions[feedbackProject?.id];
+  const title=form.elements.summary;
+  const brief=kind==='opinion' && question && (!title.value||title.value===question);
+  title.closest('label').hidden=!!brief;title.required=!brief;
+  if(brief)title.value=question;
+  else if(title.value===question)title.value='';
+  document.querySelector('#opinion-question').textContent=kind==='opinion'&&question?question:'';
   form.elements.message.placeholder = kind === 'bug' ? 'Que faisais-tu ? Que s’est-il passé ? Sur quel appareil ?' : kind === 'opinion' ? 'Ce qui t’a plu, ce qui t’a gêné…' : 'Explique ton idée et ce qu’elle apporterait.';
 }
 const promptInterval = 7 * 24 * 60 * 60 * 1000;
@@ -228,6 +253,75 @@ const reviewButton = document.querySelector('#demo-review');
 let trial = null;
 let inviteTimer;
 
+const questions={
+  fourmiz:'As-tu envie de continuer à regarder la colonie ?',
+  laref:'Les animations rendent-elles le décor plus vivant sans gêner ta recherche ?',
+  'seconds-to-steal':'Les règles pour prendre un artefact et sortir sont-elles claires ?',
+  sensoria:'As-tu compris comment ton geste transforme le tableau ?',
+  'million-de-pixels':'La destruction des cellules te donne-t-elle envie de continuer ?',
+  paradox:'La règle de la déclaration fausse est-elle claire ?',
+  ruche:'As-tu compris comment les abeilles se répartissent le travail ?',
+  lootchest:'As-tu compris la valeur de ce que tu as trouvé ?',
+  'afk-farm':'As-tu envie de revenir améliorer ta ferme ?',
+  diagnostic:'Pourrais-tu utiliser ces exercices en atelier ?',
+  perfoptimize:'Les recommandations te semblent-elles faciles à appliquer ?',
+  pipboy:'Est-ce que tu te verrais utiliser cet outil pendant une partie ?'
+};
+const returnCard=document.createElement('aside');
+returnCard.id='return-card';returnCard.hidden=true;
+returnCard.setAttribute('aria-labelledby','return-question');
+document.body.append(returnCard);
+function mayPrompt(id){
+  const key='labs-feedback-prompt-'+id;
+  let last=promptedAt.get(key)||0;
+  try {last=Math.max(last,Number(storage?.getItem(key))||0);} catch {}
+  return Date.now()-last>=promptInterval && drafts.state(id)!=='received';
+}
+function markPrompt(id){
+  const key='labs-feedback-prompt-'+id;
+  promptedAt.set(key,Date.now());
+  try {storage?.setItem(key,String(Date.now()));} catch {}
+}
+function askAfterTrial(project){
+  const {id,name}=project,question=questions[id];
+  if(!question||!mayPrompt(id)||dialog.open||privateSendBusy||!feedbackEndpoint)return;
+  markPrompt(id);
+  const hasDraft=!!drafts.read(id);
+  returnCard.innerHTML=`<button class="dismiss-test" aria-label="Fermer la question">×</button>
+    <span class="eyebrow">TON ESSAI · ${esc(name)}</span>
+    <h2 id="return-question">${esc(question)}</h2>
+    <p role="status">${hasDraft?'Ton brouillon est toujours disponible.':'Un clic envoie ta réponse en privé à Mathieu. Une copie reste 30 jours sur cet appareil.'}</p>
+    <div class="responses">${hasDraft?'':['Oui','En partie','Non'].map(value=>`<button type="button" class="button secondary" data-answer="${value}">${value}</button>`).join('')}</div>
+    <button class="text-link explain">${hasDraft?'Reprendre mon brouillon':'Écrire un commentaire'}</button>`;
+  returnCard.hidden=false;
+  const close=returnCard.querySelector('.dismiss-test'),detail=returnCard.querySelector('.explain');
+  close.onclick=()=>{returnCard.hidden=true;};
+  detail.onclick=()=>{returnCard.hidden=true;openFeedback(id,document.activeElement,true);};
+  for(const button of returnCard.querySelectorAll('[data-answer]'))button.onclick=async()=>{
+    // Never replace a draft created elsewhere while the question was visible.
+    if(privateSendBusy||drafts.read(id)){detail.click();return;}
+    const summary=question,message=question+' '+button.dataset.answer+'.';
+    const data={project:id,kind:'opinion',summary,message,nickname:''};
+    const ticket=drafts.prepare(id,data);
+    const status=returnCard.querySelector('p'),options=returnCard.querySelector('.responses');
+    privateSendBusy=true;options.hidden=true;detail.disabled=true;status.textContent='Envoi en cours…';
+    try{
+      await sendPrivateFeedback(feedbackEndpoint,{...data,website:'',requestId:ticket.requestId},{signal:AbortSignal.timeout(12000)});
+      drafts.settle(ticket,true);
+      status.textContent='Merci ! Ta réponse a été reçue en privé.';
+      detail.textContent='Préciser ma réponse';
+    }catch{
+      drafts.settle(ticket,false);
+      status.textContent='Envoi non confirmé. Ta réponse reste disponible dans le formulaire.';
+      detail.textContent='Revoir et réessayer';
+    }finally{
+      detail.disabled=false;privateSendBusy=false;
+      if(dialog.open)feedbackStatus();
+      if(returnCard.hidden)toast(status.textContent);
+    }
+  };
+}
+
 function updateInviteTimer() {
   clearTimeout(inviteTimer);
   if (!trial || !trial.waiting) return;
@@ -237,23 +331,24 @@ function updateInviteTimer() {
   trial.started = performance.now();
   inviteTimer = setTimeout(() => {
     trial.waiting = false;
-    const key = `labs-feedback-prompt-${trial.project.id}`;
-    let last = promptedAt.get(key) || 0;
-    try { last = Math.max(last, Number(storage?.getItem(key)) || 0); } catch { /* Storage is optional. */ }
-    if (Date.now() - last < promptInterval || drafts.state(trial.project.id) === 'received') return;
-    invite.hidden = false;
-    promptedAt.set(key, Date.now());
-    try { storage?.setItem(key, String(promptedAt.get(key))); } catch { /* Use the in-memory cooldown. */ }
+    if (!mayPrompt(trial.project.id)) return;
+    invite.querySelector('strong').textContent=questions[trial.project.id]||'Comment se passe ton essai ?';
+    invite.hidden=false;
+    markPrompt(trial.project.id);
   }, Math.max(0, trial.remaining));
 }
 
 function launchDemo(project) {
+  returnCard.hidden=true;
   const frame = document.createElement('iframe');
   frame.title = project.name;
   frame.src = project.live;
   trial = {project, remaining:60000, started:null, waiting:false};
   frame.addEventListener('load', () => {
     if (trial?.project !== project || !frame.isConnected) return;
+    trial.loaded=true;
+    // Keep timed games free of interruptions. Ask on return instead.
+    if(['seconds-to-steal','paradox','fourmiz'].includes(project.id))return;
     trial.waiting = true;
     updateInviteTimer();
   }, {once:true});
@@ -265,7 +360,7 @@ function launchDemo(project) {
 }
 
 function reviewDemo() {
-  trial.waiting = false;
+  trial.waiting = false;trial.reviewed=true;
   clearTimeout(inviteTimer);
   invite.hidden = true;
   openFeedback(trial.project.id, reviewButton, true);
@@ -280,12 +375,14 @@ document.querySelector('#demo-dismiss').addEventListener('click', () => {
 document.querySelector('#demo-close').addEventListener('click', () => viewer.close());
 viewer.addEventListener('close', () => {
   clearTimeout(inviteTimer);
+  if(trial?.loaded&&!trial.reviewed&&!trial.navigating)askAfterTrial(trial.project);
   trial = null;
   document.querySelector('#demo-screen').replaceChildren();
 });
 document.addEventListener('visibilitychange', updateInviteTimer);
 
 function openFeedback(id, opener, afterTrial = false) {
+  returnCard.hidden=true;
   feedbackProject = projects.find(p => p.id === id);
   if (!feedbackProject) return;
   feedbackOpener = opener; feedbackView++; form.reset(); dirtyDraft = false; draftPersisted = true;
@@ -376,7 +473,7 @@ document.addEventListener('click', async event => {
     return;
   }
   const feedback = event.target.closest('[data-feedback]');
-  if (feedback) openFeedback(feedback.dataset.feedback, feedback);
+  if (feedback) openFeedback(feedback.dataset.feedback, feedback, feedback.hasAttribute('data-opinion'));
   const toggleFavorite = event.target.closest('[data-favorite]');
   if (toggleFavorite) {
     const id = toggleFavorite.dataset.favorite;
@@ -440,7 +537,7 @@ window.addEventListener('storage', event => {
 });
 window.addEventListener('hashchange', () => {
   if (dialog.open) dialog.close();
-  if (viewer.open) viewer.close();
+  if (viewer.open) {if(trial)trial.navigating=true;viewer.close();}
   render();
 });
 render({focus:false});

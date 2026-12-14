@@ -145,7 +145,7 @@ export const projects = [
     firstTry: 'Repère ton premier clin d’œil',
     steps: ['Choisis le tableau qui t’intrigue le plus.', 'Zoome et touche un objet qui te rappelle une œuvre.', 'Entre le titre en français ou en anglais. Tu peux demander un indice si tu bloques.'],
     saveNote: 'Les références trouvées restent enregistrées dans ce navigateur.',
-    detail: 'Chaque tableau est une seule image à explorer, du garage aux décors les plus inattendus. Tu peux passer d’un décor à l’autre sans perdre ta progression.',
+    detail: 'Les 23 tableaux s’animent au fil de ta recherche, du garage aux décors les plus inattendus. Tu peux passer d’un décor à l’autre sans perdre ta progression.',
   }),
   project('million-de-pixels', 'Million de pixels', 'jeux', 'Transforme une image en un plateau de 1 048 576 cellules à détruire.', {
     art: 'pixels', mode: 'Public · jeu jouable', live: 'https://mathieubal.github.io/million-de-pixels/', repo: 'https://github.com/MathieuBal/million-de-pixels', action: 'Jouer',
@@ -153,11 +153,16 @@ export const projects = [
     hint: 'Projet techniquement solide. La reprise après simple retour d’arrière-plan reste un défaut connu à corriger.',
   }),
   project('seconds-to-steal', 'Seconds to Steal', 'jeux', 'Explore un manoir magique, dérobe les artefacts et évacue tes voleurs avant que le sablier ne se vide.', {
-    cover: 'assets/seconds-to-steal.svg', coverLabel: 'Illustration originale du concept, pas une capture du jeu',
+    gallery: [
+      {src:'assets/seconds-manoir.webp',label:'Le hall du manoir'},
+      {src:'assets/seconds-crew.webp',label:'Les quatre voleurs'},
+      {src:'assets/seconds-loot.webp',label:'Un artefact sur son autel'}
+    ],
+    cover: 'assets/seconds-manoir.webp', coverLabel: 'Les quatre voleurs du manoir dans le nouveau tutoriel',
     mode: 'Alpha jouable · solo et coopération', action: 'Jouer à l’alpha', launchLabel: 'Jouer à l’alpha',
     live: 'https://mathieubal.github.io/seconds-to-steal/duo-procedural/', repo: 'https://github.com/MathieuBal/seconds-to-steal',
-    firstTry: 'Commence par l’entraînement sans chrono',
-    steps: ['Choisis Entraînement guidé dans le menu solo.', 'Sélectionne un voleur et touche une carte pour voir les actions possibles, ou glisse-la sur le plateau.', 'Récupère un artefact et trouve la sortie. Pour jouer à deux, crée ensuite un salon et partage son code.'],
+    firstTry: 'Regarde les règles en 1 min 12',
+    steps: ['Choisis Voir les règles dans le menu. Regarde les huit séquences avant de jouer.', 'Sélectionne un voleur et touche une carte pour voir les actions possibles, ou glisse-la sur le plateau.', 'Récupère un artefact et trouve la sortie. Pour jouer à deux, crée ensuite un salon et partage son code.'],
     controls: 'Au doigt ou à la souris, touche une carte pour choisir son action ou glisse-la sur le plateau.',
     saveNote: 'Les parties en ligne utilisent le serveur propre au jeu ; la reconnexion dans le même onglet est prévue. Il ne s’agit pas d’une sauvegarde permanente.',
     comfort: 'Alpha en développement : le multijoueur à deux a été essayé, mais le rendu et la fluidité des dernières versions restent à valider sur appareils réels.',
@@ -186,11 +191,11 @@ export const projects = [
     detail: 'Une petite colonie vient de s’installer et construit progressivement ses rayons. Elle élève ses ouvrières, renouvelle ses butineuses et constitue ses réserves. Le modèle suit les générations et les saisons. Les références biologiques sont accessibles dans la simulation.',
   }),
   project('fourmiz', 'Fourmiz', 'jeux', 'Suis deux colonies de fourmis, ocre et bleue, qui tracent leurs pistes et se disputent les mêmes graines.', {
-    cover: 'assets/fourmiz.webp', coverLabel: 'Les ouvrières sur le terrain de Fourmiz',
+    cover: 'assets/fourmiz-forest.webp', coverLabel: 'Les ouvrières sur le terrain de Fourmiz',
     mode: 'Simulation de colonies autonomes', action: 'Jouer', launchLabel: 'Jouer',
     live: 'https://mathieubal.github.io/Fourmiz/?duel=1&scene=entrees', repo: 'https://github.com/MathieuBal/Fourmiz',
-    firstTry: 'Qui rapportera les graines du tas disputé ?',
-    steps: ['Choisis « Deux nids voisins » pour observer un terrain où les pistes se croisent souvent.', 'Avec « Suivre une ouvrière », touche une fourmi près des graines et regarde si elle récolte, recule ou rejoint ses voisines.', 'Quand « Observer le tas disputé » apparaît, touche le bouton. Regarde ensuite quelle colonie ramène des graines de ce tas au nid.'],
+    firstTry: 'Suis une ouvrière en mode Documentaire',
+    steps: ['Appuie sur Documentaire. La caméra suit les récoltes et les détours des ouvrières.', 'Passe en Macro pour observer les antennes et les graines transportées. Déclenche la pluie pour voir les pistes changer.', 'Quand « Observer le tas disputé » apparaît, touche le bouton. Regarde ensuite quelle colonie ramène des graines de ce tas au nid.'],
     controls: 'Au doigt ou à la souris, sélectionne une ouvrière pour la suivre. Pour ajouter de la nourriture, choisis « Déposer des graines » puis touche le sol.',
     saveNote: 'Une nouvelle simulation démarre à chaque lancement.',
     comfort: 'La pause et le zoom permettent de suivre une rencontre de près.',
