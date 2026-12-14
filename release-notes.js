@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.27",
+    "date": "2026-12-14",
+    "title": "D’où vient Paradox ?",
+    "description": "La fiche raconte la découverte de Murdoku et le défi de coder des énigmes de déduction.",
+    "items": [
+      "La version actuelle est présentée comme jouable et encore en développement."
+    ]
+  },
+  {
     "version": "0.18.26",
     "date": "2026-12-14",
     "title": "D’où vient LaRéf ?",

@@ -4,6 +4,34 @@ const main = document.querySelector('#main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[char]));
 
 const profiles = {
+  paradox: {
+    type: 'product',
+    kicker: 'JEU WEB · DÉDUCTION · EN DÉVELOPPEMENT',
+    headline: 'Une anomalie, une grille, des indices à recouper.',
+    narrative: 'Dans Paradox, tu places des sondes sur une grille à partir de rapports. Chaque indice t’aide à éliminer des possibilités jusqu’à localiser l’anomalie.',
+    origin: {
+      label: 'POURQUOI JE L’AI CRÉÉ',
+      title: 'Je cherchais un cadeau de Noël, je suis tombé sur un défi à coder.',
+      paragraphs: [
+        'Je cherchais des cadeaux originaux pour Noël quand je suis tombé sur Murdoku. J’ai essayé quelques grilles sur leur site et je me suis dit : c’est trop bien.',
+        'Ensuite, je me suis demandé comment je coderais un jeu comme ça. Les logiques derrière les grilles m’intéressaient, et ça ne me paraissait pas si évident à mettre en place. C’est le défi qui m’a donné envie de faire Paradox.'
+      ],
+    },
+    features: [
+      ['Des indices qui se recoupent', 'Un rapport ne te donne pas forcément une case. Il peut te dire comment deux éléments se situent l’un par rapport à l’autre.'],
+      ['Un carnet pour poser tes hypothèses', 'Note une possibilité ou marque les cases que tu peux exclure, sans valider trop tôt un placement.'],
+      ['Plusieurs façons de partir enquêter', 'Commence par l’initiation, puis retrouve la campagne, les missions procédurales et le défi quotidien.'],
+    ],
+    flowLabel: 'COMMENT RÉSOUDRE UNE GRILLE',
+    flowTitle: 'Lis les rapports, place les sondes et localise l’anomalie.',
+    flow: [
+      ['Lis les rapports', 'Repère les indices qui éliminent le plus de positions.'],
+      ['Place les sondes', 'Recoupe les positions et les règles de ligne et de colonne.'],
+      ['Localise l’anomalie', 'Suis les signaux des sondes. Utilise tes notes ou un indice si tu bloques.'],
+    ],
+    tech: [['Format', 'Déduction spatiale dans le navigateur'], ['Missions', 'Grilles de 4 à 6 cases de côté, avec génération et vérification par le moteur']],
+    status: 'Version jouable en développement. Il y a encore beaucoup de travail avant que le jeu soit aussi clair et agréable à jouer que je le voudrais, notamment sur la prise en main et l’équilibre des indices.',
+  },
   laref: {
     type: 'product',
     kicker: 'JEU WEB · FILMS, SÉRIES ET JEUX VIDÉO',

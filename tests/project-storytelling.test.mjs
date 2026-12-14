@@ -94,3 +94,13 @@ test('LaRéf distingue son inspiration de son propre jeu', async () => {
   assert.match(story, /le jeu avait gagné plusieurs scènes/);
   assert.match(story, /Jeu indépendant et jouable, inspiré par PopCorn 66/);
 });
+
+test('Paradox raconte le défi de déduction et reste présenté comme un jeu en chantier', async () => {
+  const source = await read('project-pages.js');
+  const story = source.split('  paradox: {')[1]?.split('  laref: {')[0];
+  assert.ok(story);
+  assert.match(story, /cherchais des cadeaux originaux pour Noël/);
+  assert.match(story, /sur Murdoku/);
+  assert.match(story, /le défi qui m’a donné envie de faire Paradox/);
+  assert.match(story, /Version jouable en développement/);
+});
