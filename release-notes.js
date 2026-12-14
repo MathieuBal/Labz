@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.29",
+    "date": "2026-12-14",
+    "title": "Fourmiz : du PC au navigateur",
+    "description": "Le récit de Fourmiz remonte à ses premiers essais sur ordinateur et à leur reprise pour le web.",
+    "items": [
+      "La fiche distingue la simulation qui a donné envie d’expérimenter et le projet navigateur."
+    ]
+  },
+  {
     "version": "0.18.28",
     "date": "2026-12-14",
     "title": "D’où vient Fourmiz ?",

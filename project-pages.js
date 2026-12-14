@@ -14,7 +14,8 @@ const profiles = {
       title: 'J’aime les simulations qu’on peut regarder vivre.',
       paragraphs: [
         'J’ai toujours eu envie de simuler des petits mondes qu’on peut observer. Ça peut être une civilisation ou des petites créatures qui évoluent avec leurs propres règles. Ce qui me plaît, c’est de les laisser agir et de regarder ce qui se passe.',
-        'La fourmilière est venue assez naturellement. Une ouvrière trouve une graine, rentre au nid et laisse une piste. Les autres peuvent la suivre et, petit à petit, une partie du terrain s’anime toute seule. C’est ce que je voulais retrouver dans Fourmiz.'
+        'La fourmilière est venue assez naturellement. J’étais tombé sur Internet sur une simulation assez simple dont le code était accessible. Je l’ai téléchargée sur mon PC et je me suis amusé à modifier le code, à rajouter des petites fonctions et à voir ce que ça changeait.',
+        'Quand j’ai perdu mon PC, je ne pouvais plus continuer à travailler dessus. Heureusement, j’avais sauvegardé ma version dans un dépôt privé sur GitHub. Je suis reparti de mes essais pour faire une nouvelle version qui tourne dans le navigateur, avec les logiques que j’avais envie de garder. C’est comme ça que ces expériences ont donné Fourmiz.'
       ],
     },
     features: [
