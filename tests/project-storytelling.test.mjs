@@ -85,3 +85,12 @@ test('Seconds to Steal raconte son inspiration et le passage au jeu en ligne', a
   assert.match(story, /lancer une partie en ligne avec des amis/);
   assert.match(story, /projet indépendant inspiré de Magic Maze/);
 });
+
+test('LaRéf distingue son inspiration de son propre jeu', async () => {
+  const source = await read('project-pages.js');
+  const story = source.split('  laref: {')[1]?.split("  'seconds-to-steal': {")[0];
+  assert.ok(story);
+  assert.match(story, /Quand j’ai découvert PopCorn 66, il n’y avait qu’une scène/);
+  assert.match(story, /le jeu avait gagné plusieurs scènes/);
+  assert.match(story, /Jeu indépendant et jouable, inspiré par PopCorn 66/);
+});

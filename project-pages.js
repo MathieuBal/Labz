@@ -4,6 +4,34 @@ const main = document.querySelector('#main');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot',"'":'&#39;'}[char]));
 
 const profiles = {
+  laref: {
+    type: 'product',
+    kicker: 'JEU WEB · FILMS, SÉRIES ET JEUX VIDÉO',
+    headline: 'Tu vois un objet. Tu sais que tu l’as déjà vu quelque part.',
+    narrative: 'Dans LaRéf, chaque scène est une grande image à fouiller. Quand un objet te rappelle une œuvre, touche-le et propose son titre.',
+    origin: {
+      label: 'POURQUOI JE L’AI CRÉÉ',
+      title: 'Au départ, je n’avais exploré qu’une seule scène.',
+      paragraphs: [
+        'Quand j’ai découvert PopCorn 66, il n’y avait qu’une scène. J’avais trouvé ça drôle de fouiller la même image et de me demander, à chaque objet familier, dans quel film, quelle série ou quel jeu je l’avais vu.',
+        'J’y suis retourné récemment et j’ai vu que le jeu avait gagné plusieurs scènes. Ça m’a donné envie d’essayer le principe de mon côté, sans prétention, avec des décors et des références que je choisirais moi-même. C’est comme ça que j’ai commencé LaRéf.'
+      ],
+    },
+    features: [
+      ['Une image à explorer', 'Zoome et balaie la scène. Les références se fondent dans les objets et le décor.'],
+      ['Le titre à retrouver', 'Touche l’objet qui te met sur la piste et écris le titre, en français ou en anglais.'],
+      ['Des tableaux où revenir', 'Change de décor quand tu veux. Les références déjà trouvées restent enregistrées dans ton navigateur.'],
+    ],
+    flowLabel: 'COMMENT JOUER',
+    flowTitle: 'Observe le décor, repère un indice et tente un titre.',
+    flow: [
+      ['Choisis un tableau', 'Commence par le décor qui t’intrigue le plus.'],
+      ['Touche un objet', 'Certains détails te diront tout de suite quelque chose. D’autres ressortent quand tu zoomes.'],
+      ['Tente ta réponse', 'Si le titre ne revient pas, prends un indice ou passe à un autre objet.'],
+    ],
+    tech: [['Format', 'Jeu d’observation dans le navigateur'], ['Progression', 'Enregistrée sur cet appareil dans le navigateur']],
+    status: 'Jeu indépendant et jouable, inspiré par PopCorn 66.',
+  },
   'seconds-to-steal': {
     type: 'product',
     kicker: 'JEU WEB · COOPÉRATION SILENCIEUSE',

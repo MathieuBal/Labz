@@ -1,6 +1,15 @@
 // Journal public des versions livrées avec ce site.
 export const releases = [
   {
+    "version": "0.18.26",
+    "date": "2026-12-14",
+    "title": "D’où vient LaRéf ?",
+    "description": "La fiche raconte la découverte de PopCorn 66 et l’envie d’explorer ce principe avec ses propres décors.",
+    "items": [
+      "Le récit de création rejoint le guide et le lien pour jouer."
+    ]
+  },
+  {
     "version": "0.18.25",
     "date": "2026-12-14",
     "title": "D’où vient Seconds to Steal ?",
